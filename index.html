@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escena Invernal - Muñeco de Nieve</title>
+    <!-- Fuente moderna y limpia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+     <link rel="icon" href="https://cdn.pixabay.com/photo/2020/12/08/22/00/snowman-5815700_960_720.png" type="image/png">
+    <style>
+        /* ==========================================================================
+           1. CONFIGURACIÓN GENERAL Y ESCENA DE FONDO
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden; /* Evita barras de desplazamiento */
+            font-family: 'Quicksand', sans-serif;
+            /* Cielo nocturno invernal con degradado radial y lineal suave */
+            background: radial-gradient(circle at 75% 20%, #1e3c72 0%, #112240 45%, #060c1a 100%);
+            position: relative;
+            user-select: none;
+        }
+
+        /* Luna llena con resplandor atmosférico */
+        .moon {
+            position: absolute;
+            top: 10vh;
+            right: 15vw;
+            width: clamp(60px, 8vw, 100px);
+            height: clamp(60px, 8vw, 100px);
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e6eef8 60%, #b8c9e6 100%);
+            box-shadow: 
+                0 0 30px 10px rgba(255, 255, 255, 0.3),
+                0 0 80px 25px rgba(135, 175, 255, 0.15);
+            z-index: 1;
+        }
+
+        /* Estrellas sutiles generadas por CSS */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70%;
+            background-image: 
+                radial-gradient(2px 2px at 15% 15%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1.5px 1.5px at 30% 25%, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 45% 10%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1px 1px at 60% 35%, rgba(255,255,255,0.5), transparent),
+                radial-gradient(2.5px 2.5px at 85% 40%, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1.5px 1.5px at 20% 45%, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 70% 12%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 50% 48%, rgba(255,255,255,0.4), transparent);
+            z-index: 1;
+            animation: twinkle 6s infinite alternate ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* ==========================================================================
+           2. SUELO NEVADO CON RELIEVE Y CURVATURA
+           ========================================================================== */
+        .ground-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 28vh;
+            z-index: 2;
+        }
+
+        /* Colina trasera para dar sensación de profundidad */
+        .snow-hill-back {
+            position: absolute;
+            bottom: 4vh;
+            left: -10%;
+            width: 120%;
+            height: 24vh;
+            background: linear-gradient(180deg, #b8cce4 0%, #8ea8c9 100%);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            transform: scaleX(1.1);
+            opacity: 0.85;
+        }
+
+        /* Suelo principal donde descansa el muñeco */
+        .snow-ground-front {
+            position: absolute;
+            bottom: -5vh;
+            left: -15%;
+            width: 130%;
+            height: 26vh;
+            background: linear-gradient(180deg, #ffffff 0%, #e1ebf7 55%, #bed0e8 100%);
+            border-radius: 50% 50% 0 0 / 85% 85% 0 0;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Sombra proyectada por el muñeco en la nieve */
+        .snowman-shadow {
+            position: absolute;
+            bottom: 13.5vh;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 210px;
+            height: 28px;
+            background: radial-gradient(ellipse at center, rgba(22, 42, 75, 0.35) 0%, rgba(22, 42, 75, 0) 75%);
+            border-radius: 50%;
+            z-index: 3;
+        }
+
+        /* ==========================================================================
+           3. EL MUÑECO DE NIEVE (CSS ART PURO)
+           ========================================================================== */
+        .snowman-wrapper {
+            position: absolute;
+            bottom: 14vh;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            /* Ajuste responsivo para pantallas pequeñas */
+            transform-origin: bottom center;
+        }
+
+        @media (max-height: 600px) {
+            .snowman-wrapper {
+                transform: translateX(-50%) scale(0.75);
+            }
+        }
+
+        /* Contenedor animado para el balanceo suave */
+        .snowman {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-origin: bottom center;
+            animation: gentleSway 4.5s ease-in-out infinite;
+        }
+
+        @keyframes gentleSway {
+            0%, 100% {
+                transform: rotate(-2.5deg);
+            }
+            50% {
+                transform: rotate(2.5deg);
+            }
+        }
+
+        /* --- SOMBRERO DE COPA --- */
+        .hat {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: -14px;
+            transform: rotate(-4deg); /* Ligera inclinación simpática */
+        }
+
+        .hat-top {
+            width: 68px;
+            height: 54px;
+            background: linear-gradient(90deg, #1a1a1a 0%, #333333 35%, #111111 100%);
+            border-radius: 6px 6px 0 0;
+            position: relative;
+            box-shadow: inset 0 4px 6px rgba(255, 255, 255, 0.15);
+            overflow: hidden;
+        }
+
+        /* Cinta roja del sombrero */
+        .hat-ribbon {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: linear-gradient(90deg, #a81c1c 0%, #e63946 40%, #8f1414 100%);
+        }
+
+        /* Ala del sombrero */
+        .hat-brim {
+            width: 106px;
+            height: 14px;
+            background: linear-gradient(90deg, #141414 0%, #2b2b2b 40%, #0d0d0d 100%);
+            border-radius: 50%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        /* --- CABEZA --- */
+        .head {
+            width: 96px;
+            height: 92px;
+            border-radius: 50%;
+            position: relative;
+            z-index: 8;
+            /* Sombreado 3D con luz proveniente desde arriba a la derecha */
+            background: radial-gradient(circle at 65% 30%, #ffffff 0%, #eef4fc 55%, #c5d5ea 100%);
+            box-shadow: 
+                inset -10px -10px 20px rgba(130, 158, 196, 0.5),
+                0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Ojos */
+        .eye {
+            position: absolute;
+            top: 32px;
+            width: 11px;
+            height: 11px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            box-shadow: inset 2px 2px 3px rgba(255, 255, 255, 0.5);
+        }
+
+        .eye.left {
+            left: 27px;
+        }
+
+        .eye.right {
+            right: 27px;
+        }
+
+        /* Nariz de zanahoria hecha con bordes CSS (triángulo) */
+        .carrot-nose {
+            position: absolute;
+            top: 43px;
+            left: 46px;
+            width: 0;
+            height: 0;
+            border-top: 7px solid transparent;
+            border-bottom: 7px solid transparent;
+            border-left: 38px solid #ff6b1a;
+            filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, 0.2));
+            transform-origin: left center;
+            transform: rotate(4deg);
+            z-index: 9;
+        }
+
+        /* Pequeño detalle curvo en la base de la zanahoria */
+        .carrot-nose::before {
+            content: '';
+            position: absolute;
+            left: -42px;
+            top: -7px;
+            width: 8px;
+            height: 14px;
+            background: #e8580c;
+            border-radius: 50%;
+        }
+
+        /* Sonrisa formada por pequeños puntos de carbón */
+        .smile {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 16px;
+        }
+
+        .smile span {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #222;
+            border-radius: 50%;
+        }
+
+        .smile span:nth-child(1) { left: 2px; top: 2px; }
+        .smile span:nth-child(2) { left: 10px; top: 8px; }
+        .smile span:nth-child(3) { left: 20px; top: 10px; }
+        .smile span:nth-child(4) { left: 30px; top: 8px; }
+        .smile span:nth-child(5) { left: 38px; top: 2px; }
+
+        /* --- BUFANDA ROJA --- */
+        .scarf {
+            position: relative;
+            z-index: 9;
+            margin-top: -12px;
+            margin-bottom: -14px;
+        }
+
+        .scarf-neck {
+            width: 86px;
+            height: 22px;
+            background: linear-gradient(90deg, #b81d24 0%, #e63946 45%, #9e151b 100%);
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Extremo colgante de la bufanda */
+        .scarf-tail {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 22px;
+            height: 58px;
+            background: linear-gradient(180deg, #d62839 0%, #a81c1c 100%);
+            border-radius: 4px 4px 8px 8px;
+            transform: rotate(-8deg);
+            transform-origin: top center;
+            box-shadow: -2px 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            animation: scarfFlutter 4.5s ease-in-out infinite;
+        }
+
+        /* Flecos decorativos en la punta de la bufanda */
+        .scarf-tail::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 2px;
+            width: 18px;
+            height: 6px;
+            background: repeating-linear-gradient(
+                90deg,
+                #a81c1c 0px,
+                #a81c1c 3px,
+                transparent 3px,
+                transparent 5px
+            );
+        }
+
+        @keyframes scarfFlutter {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(-14deg); }
+        }
+
+        /* --- TORSO --- */
+        .torso {
+            width: 134px;
+            height: 126px;
+            border-radius: 50%;
+            position: relative;
+            z-index: 6;
+            background: radial-gradient(circle at 65% 30%, #ffffff 0%, #eef4fc 55%, #c1d2e8 100%);
+            box-shadow: 
+                inset -14px -14px 26px rgba(130, 158, 196, 0.55),
+                0 8px 16px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        /* Tres botones negros en el torso */
+        .button {
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle at 35% 35%, #4a4a4a 0%, #141414 80%);
+            border-radius: 50%;
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- BRAZOS DE RAMA --- */
+        .arm {
+            position: absolute;
+            top: 32px;
+            width: 78px;
+            height: 7px;
+            background: linear-gradient(180deg, #6e472b 0%, #4a2e1b 100%);
+            border-radius: 4px;
+            z-index: 5;
+        }
+
+        /* Brazo izquierdo */
+        .arm.left {
+            left: -68px;
+            transform-origin: right center;
+            transform: rotate(22deg);
+            animation: waveLeft 4.5s ease-in-out infinite;
+        }
+
+        /* Ramitas secundarias brazo izquierdo */
+        .arm.left::before {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: -12px;
+            width: 22px;
+            height: 5px;
+            background: #593820;
+            border-radius: 3px;
+            transform: rotate(38deg);
+        }
+
+        .arm.left::after {
+            content: '';
+            position: absolute;
+            left: 22px;
+            top: 9px;
+            width: 18px;
+            height: 4px;
+            background: #4a2e1b;
+            border-radius: 3px;
+            transform: rotate(-35deg);
+        }
+
+        /* Brazo derecho */
+        .arm.right {
+            right: -68px;
+            transform-origin: left center;
+            transform: rotate(-24deg);
+            animation: waveRight 4.5s ease-in-out infinite;
+        }
+
+        /* Ramitas secundarias brazo derecho */
+        .arm.right::before {
+            content: '';
+            position: absolute;
+            right: 14px;
+            top: -12px;
+            width: 22px;
+            height: 5px;
+            background: #593820;
+            border-radius: 3px;
+            transform: rotate(-38deg);
+        }
+
+        .arm.right::after {
+            content: '';
+            position: absolute;
+            right: 22px;
+            top: 9px;
+            width: 18px;
+            height: 4px;
+            background: #4a2e1b;
+            border-radius: 3px;
+            transform: rotate(35deg);
+        }
+
+        @keyframes waveLeft {
+            0%, 100% { transform: rotate(22deg); }
+            50% { transform: rotate(15deg); }
+        }
+
+        @keyframes waveRight {
+            0%, 100% { transform: rotate(-24deg); }
+            50% { transform: rotate(-32deg); }
+        }
+
+        /* --- BASE --- */
+        .base {
+            width: 176px;
+            height: 162px;
+            border-radius: 50%;
+            margin-top: -24px;
+            position: relative;
+            z-index: 4;
+            background: radial-gradient(circle at 65% 25%, #ffffff 0%, #eaf2fb 55%, #b8cbe4 100%);
+            box-shadow: 
+                inset -18px -18px 32px rgba(120, 148, 188, 0.6),
+                0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ==========================================================================
+           4. LIENZO DE NIEVE (CANVAS) E INTERFAZ SUTIL
+           ========================================================================== */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none; /* Permite interactuar con elementos debajo si los hubiera */
+            z-index: 20;
+        }
+
+        /* Etiqueta ambiental minimalista en la esquina */
+        .scene-caption {
+            position: fixed;
+            bottom: 18px;
+            right: 24px;
+            color: rgba(30, 58, 95, 0.65);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            z-index: 25;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Elementos atmosféricos del cielo -->
+    <div class="stars"></div>
+    <div class="moon"></div>
+
+    <!-- Sombra proyectada en el suelo -->
+    <div class="snowman-shadow"></div>
+
+    <!-- Estructura principal del Muñeco de Nieve -->
+    <main class="snowman-wrapper" aria-label="Muñeco de nieve balanceándose bajo la nieve">
+        <div class="snowman">
+            
+            <!-- Sombrero de copa -->
+            <div class="hat">
+                <div class="hat-top">
+                    <div class="hat-ribbon"></div>
+                </div>
+                <div class="hat-brim"></div>
+            </div>
+
+            <!-- Cabeza -->
+            <div class="head">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="carrot-nose"></div>
+                <div class="smile">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Bufanda roja -->
+            <div class="scarf">
+                <div class="scarf-neck"></div>
+                <div class="scarf-tail"></div>
+            </div>
+
+            <!-- Torso con botones y brazos -->
+            <div class="torso">
+                <div class="arm left"></div>
+                <div class="arm right"></div>
+                <div class="button"></div>
+                <div class="button"></div>
+                <div class="button"></div>
+            </div>
+
+            <!-- Esfera base -->
+            <div class="base"></div>
+
+        </div>
+    </main>
+
+    <!-- Relieve del suelo nevado -->
+    <div class="ground-container">
+        <div class="snow-hill-back"></div>
+        <div class="snow-ground-front"></div>
+    </div>
+
+    <!-- Canvas superpuesto para la lluvia de copos de nieve -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- Firma sutil de la escena -->
+    <div class="scene-caption">Noche Invernal</div>
+
+    <!-- ==========================================================================
+         5. MOTOR DE PARTÍCULAS EN JAVASCRIPT (LLUVIA DE NIEVE CON PARALLAX)
+         ========================================================================== -->
+    <script>
+        /**
+         * Inicializa y gestiona la simulación de copos de nieve en HTML5 Canvas.
+         * Utiliza física básica con funciones trigonométricas (seno/coseno) para
+         * emular ráfagas de viento suaves y efecto parallax basado en profundidad.
+         */
+        (function () {
+            const canvas = document.getElementById('snowCanvas');
+            const ctx = canvas.getContext('2d');
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+
+            // Ajusta el tamaño del canvas respetando la densidad de píxeles (Retina/HiDPI)
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.scale(dpr, dpr);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // Cantidad de copos (mayor en pantallas grandes, mínimo 180)
+            const SNOWFLAKE_COUNT = Math.max(180, Math.floor((width * height) / 6500));
+            const snowflakes = [];
+
+            /**
+             * Clase que representa cada copo de nieve individual.
+             */
+            class Snowflake {
+                constructor(initialY = null) {
+                    this.reset(initialY);
+                }
+
+                // Inicializa o recicla las propiedades del copo
+                reset(initialY = null) {
+                    // Factor de profundidad (0 = muy lejos, 1 = primer plano)
+                    this.depth = Math.random();
+
+                    // Posición inicial
+                    this.x = Math.random() * width;
+                    this.y = initialY !== null ? initialY : -10;
+
+                    // El tamaño, velocidad y opacidad dependen de la profundidad (Parallax)
+                    this.radius = 1.2 + this.depth * 3.4;
+                    this.speedY = 0.6 + this.depth * 2.2;
+                    this.opacity = 0.25 + this.depth * 0.7;
+
+                    // Parámetros para la oscilación horizontal (viento)
+                    this.angle = Math.random() * Math.PI * 2;
+                    this.angleSpeed = 0.01 + Math.random() * 0.025;
+                    this.swayAmplitude = 0.4 + this.depth * 1.4;
+                }
+
+                // Actualiza la posición en cada fotograma
+                update(globalWind) {
+                    this.y += this.speedY;
+                    this.angle += this.angleSpeed;
+
+                    // Movimiento oscilatorio sinusoidal + viento global suave
+                    this.x += Math.sin(this.angle) * this.swayAmplitude + (globalWind * (0.3 + this.depth));
+
+                    // Reciclaje continuo al salir por los bordes
+                    if (this.y > height + this.radius) {
+                        this.reset(-this.radius);
+                    }
+                    if (this.x > width + this.radius) {
+                        this.x = -this.radius;
+                    } else if (this.x < -this.radius) {
+                        this.x = width + this.radius;
+                    }
+                }
+
+                // Dibuja el copo en el contexto 2D
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+
+                    // Degradado radial suave para copos cercanos (efecto bokeh/desenfoque)
+                    if (this.depth > 0.65) {
+                        const gradient = ctx.createRadialGradient(
+                            this.x, this.y, 0,
+                            this.x, this.y, this.radius
+                        );
+                        gradient.addColorStop(0, `rgba(255, 255, 255, ${this.opacity})`);
+                        gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                        ctx.fillStyle = gradient;
+                    } else {
+                        ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                    }
+
+                    ctx.fill();
+                }
+            }
+
+            // Poblamos el arreglo inicial distribuyendo copos por toda la pantalla
+            for (let i = 0; i < SNOWFLAKE_COUNT; i++) {
+                snowflakes.push(new Snowflake(Math.random() * height));
+            }
+
+            let windPhase = 0;
+
+            /**
+             * Bucle principal de animación optimizado a 60 FPS mediante requestAnimationFrame.
+             */
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Variación lenta y orgánica de la brisa general usando coseno
+                windPhase += 0.005;
+                const globalWind = Math.cos(windPhase) * 0.45;
+
+                for (let i = 0; i < snowflakes.length; i++) {
+                    snowflakes[i].update(globalWind);
+                    snowflakes[i].draw();
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            // Arranca la animación cuando la ventana ha cargado completamente
+            window.onload = function () {
+                animate();
+            };
+        })();
+    </script>
+</body>
+</html>
